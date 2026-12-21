@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Piko</string>
+    <string name="key_bad">Paste the full key starting with gsk_.</string>
+    <string name="key_saving">Saving securely…</string>
+    <string name="key_failed">Android couldn’t save the key. Unlock the phone and try again.</string>
+    <string name="service_label">Piko voice typing</string>
+    <string name="service_summary">Insert your dictation into the selected text field.</string>
+    <string name="service_info">Piko uses Accessibility to show a floating mic for editable fields and insert your dictation when you tap Done. The active field is accessed locally. Existing field text stays on your phone. Audio, dictations and personal spellings go to Groq for processing. Piko skips detected password fields.</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/launch_surface</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:colorAccent">#4054EB</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <color name="launch_surface">#F8F9FD</color>
+    <color name="sky">#E6EEFF</color>
+</resources>
