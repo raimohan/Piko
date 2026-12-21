@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Piko</AssemblyName>
+    <Product>Piko</Product>
+    <Company>raimohan</Company>
+    <Authors>raimohan</Authors>
+    <RepositoryUrl>https://github.com/raimohan/Piko</RepositoryUrl>
+    <Description>Piko voice typing for Windows</Description>
+    <Version>1.2.0</Version>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>Assets\Piko.ico</ApplicationIcon>
+    <ApplicationManifest>Assets\app.manifest</ApplicationManifest>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType>none</DebugType>
+    <AllowedReferenceRelatedFileExtensions>.pdb</AllowedReferenceRelatedFileExtensions>
+    <DebugSymbols>false</DebugSymbols>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\*.cs" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security" />
+    <Reference Include="UIAutomationClient" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="netstandard"><HintPath Condition="Exists('$(FrameworkPathOverride)/Facades/netstandard.dll')">$(FrameworkPathOverride)/Facades/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <!-- Select only the x64 loader and the WinForms adapter from the WebView2 SDK. -->
+    <PackageDownload Include="Microsoft.Web.WebView2" Version="[1.0.3537.50]" />
+    <PackageDownload Include="NAudio.Core" Version="[2.2.1]" />
+    <PackageDownload Include="NAudio.WinMM" Version="[2.2.1]" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>$(NuGetPackageRoot)microsoft.web.webview2/1.0.3537.50/lib/net462/Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.WinForms">
+      <HintPath>$(NuGetPackageRoot)microsoft.web.webview2/1.0.3537.50/lib/net462/Microsoft.Web.WebView2.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio.Core">
+      <HintPath>$(NuGetPackageRoot)naudio.core/2.2.1/lib/netstandard2.0/NAudio.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio.WinMM">
+      <HintPath>$(NuGetPackageRoot)naudio.winmm/2.2.1/lib/netstandard2.0/NAudio.WinMM.dll</HintPath>
+    </Reference>
+    <Content Include="$(NuGetPackageRoot)microsoft.web.webview2/1.0.3537.50/runtimes/win-x64/native/WebView2Loader.dll" Link="WebView2Loader.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="UI\*;Licenses\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="92B10656-5708-4047-B296-45190CDD8956" Name="Piko" Language="1033" Version="1.2.0" Manufacturer="raimohan" UpgradeCode="DABE6D3B-59E1-5A9B-BEC2-D2273934D792">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Description="Piko voice typing for Windows" Manufacturer="raimohan"/>
+    <MajorUpgrade DowngradeErrorMessage="A newer Piko version is already installed."/>
+    <Media Id="1" Cabinet="Piko.cab" EmbedCab="yes"/>
+    <Icon Id="Piko.ico" SourceFile="Assets/Piko.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Piko.ico"/>
+    <Property Id="ARPNOMODIFY" Value="1"/>
+    <Property Id="ARPCOMMENTS" Value="Voice typing, personal dictionary and a floating microphone."/>
+    <Condition Message="Piko requires 64-bit Windows 10 or later.">Installed OR VersionNT64</Condition>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="DesktopFolder"/>
+      <Directory Id="StartupFolder"/>
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="LocalPrograms" Name="Programs">
+          <Directory Id="INSTALLDIR" Name="Piko">
+            <Component Id="AppFiles" Guid="164F6B46-ABA2-5C5C-B974-D449195BAE2E" Win64="yes">
+              <File Id="AppFile0" Name="Microsoft.Web.WebView2.Core.dll" Source="bin/Release/net48/Microsoft.Web.WebView2.Core.dll"/>
+              <File Id="AppFile1" Name="Microsoft.Web.WebView2.WinForms.dll" Source="bin/Release/net48/Microsoft.Web.WebView2.WinForms.dll"/>
+              <File Id="AppFile2" Name="NAudio.Core.dll" Source="bin/Release/net48/NAudio.Core.dll"/>
+              <File Id="AppFile3" Name="NAudio.WinMM.dll" Source="bin/Release/net48/NAudio.WinMM.dll"/>
+              <File Id="AppFile4" Name="Newtonsoft.Json.dll" Source="bin/Release/net48/Newtonsoft.Json.dll"/>
+              <File Id="PikoExe" Name="Piko.exe" Source="bin/Release/net48/Piko.exe"/>
+              <File Id="AppFile6" Name="Piko.exe.config" Source="bin/Release/net48/Piko.exe.config"/>
+              <File Id="AppFile7" Name="WebView2Loader.dll" Source="bin/Release/net48/WebView2Loader.dll"/>
+              <RegistryValue Root="HKCU" Key="Software\Piko\Voice" Name="App" Type="integer" Value="1" KeyPath="yes"/>
+              <RemoveFolder Id="RemoveApp" On="uninstall"/>
+            </Component>
+            <Directory Id="PikoUI" Name="UI">
+            <Component Id="UIFiles" Guid="2BFA8D74-A744-5983-9AED-F4ACA888FF17" Win64="yes">
+              <File Id="UIFile0" Name="app.js" Source="bin/Release/net48/UI/app.js"/>
+              <File Id="UIFile1" Name="jakarta.ttf" Source="bin/Release/net48/UI/jakarta.ttf"/>
+              <File Id="UIFile2" Name="icons.js" Source="bin/Release/net48/UI/icons.js"/>
+              <File Id="UIFile3" Name="index.html" Source="bin/Release/net48/UI/index.html"/>
+              <File Id="UIFile4" Name="piko.png" Source="bin/Release/net48/UI/piko.png"/>
+              <File Id="UIFile5" Name="style.css" Source="bin/Release/net48/UI/style.css"/>
+              <RegistryValue Root="HKCU" Key="Software\Piko\Voice" Name="UI" Type="integer" Value="1" KeyPath="yes"/>
+              <RemoveFolder Id="RemoveUI" On="uninstall"/>
+            </Component>
+            </Directory>
+            <Directory Id="PikoNotices" Name="Licenses">
+            <Component Id="LicensesFiles" Guid="814690FD-ECE0-5083-AEAE-CD880AABD531" Win64="yes">
+              <File Id="JakartaLicense" Name="Plus-Jakarta-Sans.txt" Source="bin/Release/net48/Licenses/Plus-Jakarta-Sans.txt"/>
+              <File Id="LicensesFile0" Name="Hugeicons.txt" Source="bin/Release/net48/Licenses/Hugeicons.txt"/>
+              <File Id="LicensesFile1" Name="NAudio.txt" Source="bin/Release/net48/Licenses/NAudio.txt"/>
+              <File Id="LicensesFile2" Name="Newtonsoft.Json.txt" Source="bin/Release/net48/Licenses/Newtonsoft.Json.txt"/>
+              <File Id="LicensesFile3" Name="WebView2-Notice.txt" Source="bin/Release/net48/Licenses/WebView2-Notice.txt"/>
+              <File Id="LicensesFile4" Name="WebView2.txt" Source="bin/Release/net48/Licenses/WebView2.txt"/>
+              <RegistryValue Root="HKCU" Key="Software\Piko\Voice" Name="Licenses" Type="integer" Value="1" KeyPath="yes"/>
+              <RemoveFolder Id="RemoveLicenses" On="uninstall"/>
+            </Component>
+            </Directory>
+            <Component Id="ShellLinks" Guid="DE3F1377-B207-5F60-A9DA-6D21837F6585" Win64="yes">
+              <Shortcut Id="PikoStart" Name="Piko" Directory="ProgramMenuFolder" Description="Piko voice typing" Target="[#PikoExe]" WorkingDirectory="INSTALLDIR"/>
+              <Shortcut Id="PikoDesktop" Name="Piko" Directory="DesktopFolder" Description="Piko voice typing" Target="[#PikoExe]" WorkingDirectory="INSTALLDIR"/>
+              <RemoveFile Id="RemoveLoginShortcut" Name="Piko.lnk" Directory="StartupFolder" On="uninstall"/>
+              <RegistryValue Root="HKCU" Key="Software\Piko\Voice" Name="Links" Type="integer" Value="1" KeyPath="yes"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="PikoVoice" Title="Piko" Level="1">
+      <ComponentRef Id="AppFiles"/><ComponentRef Id="UIFiles"/><ComponentRef Id="LicensesFiles"/><ComponentRef Id="ShellLinks"/>
+    </Feature>
+  </Product>
+</Wix>

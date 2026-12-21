@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Piko</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div id="frame">
+      <aside id="rail"></aside>
+      <div id="page">
+        <div class="loading"><img alt="Piko" src="piko.png" /></div>
+      </div>
+      <div id="bar">
+        <div id="drag"></div>
+        <div id="caption"></div>
+      </div>
+      <div id="resize"></div>
+    </div>
+    <div id="layer"></div>
+    <div id="snack" role="status" aria-live="polite"></div>
+  </body>
+</html>
