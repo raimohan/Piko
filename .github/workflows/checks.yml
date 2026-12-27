@@ -1,0 +1,89 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check project metadata and local links
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            python3 tools/check_project.py "$GITHUB_REF_NAME"
+          else
+            python3 tools/check_project.py
+          fi
+
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Verify bundled APK
+        run: |
+          export PATH="$ANDROID_HOME/build-tools/36.0.0:$PATH"
+          python3 ../tools/check_apk.py
+      - run: sh checks/run.sh
+      - run: sh gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build desktop app and run offline checks
+        run: .\windows\Build.ps1 -Test
+
+  interface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python windows/Tests/check_interface.py
+      - run: python macos/Tests/check_ui.py
+      - run: python tools/build_site.py
+      - run: python website/check_site.py
+
+  macos:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: macos
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test Tests/core.test.js
+      - run: cc -Wall -Wextra Tests/field_test.c -o build-field-test && ./build-field-test
+      - run: bash build.sh
