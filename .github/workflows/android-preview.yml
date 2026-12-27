@@ -1,0 +1,48 @@
+name: Draft Android preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: piko-android-preview
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Verify the checked-in installer and notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager "build-tools;36.0.0"
+          export PATH="$ANDROID_HOME/build-tools/36.0.0:$PATH"
+          version="$(python3 -c "import sys; sys.path.insert(0, 'tools'); from check_project import gradle_value; print(gradle_value('versionName'))")"
+          python3 tools/check_project.py "android-v$version"
+          python3 tools/check_apk.py
+          test -s "docs/notes/android-$version.md"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          (cd Installers && sha256sum Piko-Android.apk > "$RUNNER_TEMP/SHA256SUMS.txt")
+      - name: Save an unpublished prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "android-v$VERSION" --draft --prerelease --latest=false \
+            --target "$GITHUB_SHA" --title "Piko for Android $VERSION" \
+            --notes-file "docs/notes/android-$VERSION.md" \
+            Installers/Piko-Android.apk "$RUNNER_TEMP/SHA256SUMS.txt"
