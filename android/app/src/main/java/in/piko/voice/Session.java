@@ -35,7 +35,7 @@ final class Session {
   private volatile int ticket;
   private final int limitMs = 180000;
   State state = State.IDLE;
-  boolean overlay, canRetry;
+  boolean overlay, canRetry, allowHistory = true;
   String notice = "";
   Piko.Entry result;
 
@@ -192,7 +192,13 @@ final class Session {
             try {
               fixed = request.format(raw, l, s, spellings);
             } catch (Exception e) {
-              post(id, () -> complete(raw, raw, "Cleanup unavailable. Showing the transcript."));
+              post(
+                  id,
+                  () ->
+                      complete(
+                          raw,
+                          raw,
+                          "Smart editing couldn’t verify this message. Review the original."));
               return;
             }
             post(id, () -> complete(fixed, raw, ""));
@@ -216,7 +222,7 @@ final class Session {
   private void complete(String text, String raw, String message) {
     result = new Piko.Entry(text, raw, duration, lang, style);
     notice = message;
-    if (app.history()) app.change(result, false);
+    if (allowHistory && app.history()) app.change(result, false);
     state(State.COMPLETE);
   }
 

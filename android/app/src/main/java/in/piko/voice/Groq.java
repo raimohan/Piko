@@ -8,7 +8,9 @@ import org.json.*;
 
 final class Groq {
   static final String HOST = "https://api.groq.com/openai/v1/";
-  static final String ASR = "whisper-large-v3-turbo", EDITOR = "openai/gpt-oss-20b";
+  static final String ASR = "whisper-large-v3-turbo",
+      EDITOR = "openai/gpt-oss-120b",
+      BACKUP = "openai/gpt-oss-20b";
   private final String key;
   private volatile HttpURLConnection live;
   private volatile boolean cancelled;
@@ -47,6 +49,8 @@ final class Groq {
     if (cancelled || Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
   }
 
+  private static final class EditorUnavailable extends IOException {}
+
   private JSONObject call(String path, String mime, byte[] prefix, File file, byte[] suffix)
       throws Exception {
     check();
@@ -79,6 +83,9 @@ final class Groq {
         out.write(suffix);
       }
       int code = c.getResponseCode();
+      if (path.equals("chat/completions")
+          && (code == 400 || code == 403 || code == 404 || code == 413 || code == 422 || code == 429
+              || code >= 500)) throw new EditorUnavailable();
       if (code == 401 || code == 403)
         throw new Problem("Check your Groq key and model access in Settings.", false);
       if (code == 429)
@@ -185,55 +192,110 @@ final class Groq {
 
   String format(String raw, int lang, int style, Map<String, String> words) throws Exception {
     if (style == 4 && lang != 3) return TextRules.replaceWords(raw, words);
-    JSONArray messages =
-        new JSONArray().put(message("system", TextRules.instructions(lang, style)));
-    if (TextRules.needsExamples(raw, style)) {
-      if (lang == 0 || lang == 1) {
-        example(
-            messages,
-            style,
-            "I'll bring the files Friday. I'm busy Thursday. Wait, actually, I can do Thursday"
-                + " instead of Friday.",
-            style == 2
-                ? "I will bring the files on Thursday."
-                : "I’ll bring the files on Thursday.");
-        example(
-            messages,
-            style,
-            "Meet at four, sorry five, at the library. Maybe we could also meet tomorrow.",
-            "Meet at five at the library. Maybe we could also meet tomorrow.");
-      }
-      if (lang == 0 || lang == 2 || lang == 3) {
-        example(
-            messages,
-            style,
-            "मैं कल शाम को आऊँगी। आज टाइम नहीं है। रुको, मैं आज ही आऊँगी, कल की जगह।",
-            lang == 3 ? "Main aaj shaam ko aaungi." : "मैं आज शाम को आऊँगी।");
-        if (lang == 3 || lang == 2)
+    boolean backup = false;
+    for (int pass = 0; pass < 2; pass++) {
+      check();
+      String instructions = TextRules.instructions(lang, style);
+      if (pass == 1 && style != 4)
+        instructions +=
+            " Recheck the correction carefully. Resolve the final choice and fix grammar. Keep"
+                + " uncertainty and unrelated details. Return the intended message only.";
+      JSONArray messages = new JSONArray().put(message("system", instructions));
+      if (TextRules.needsExamples(raw, style)) {
+        if (lang == 0 || lang == 1) {
           example(
               messages,
               style,
-              "रोहन आज आएगा। मैं कल आऊँगा, शायद आज भी आ सकूँ।",
-              lang == 3
-                  ? "Rohan aaj aayega. Main kal aaunga, shayad aaj bhi aa sakun."
-                  : "रोहन आज आएगा। मैं कल आऊँगा, शायद आज भी आ सकूँ।");
+              "I'll bring the files Friday. I'm busy Thursday. Wait, actually, I can do Thursday"
+                  + " instead of Friday.",
+              style == 2
+                  ? "I will bring the files on Thursday."
+                  : "I’ll bring the files on Thursday.");
+          example(
+              messages,
+              style,
+              "Meet at four, sorry five, at the library. Maybe we could also meet tomorrow.",
+              "Meet at five at the library. Maybe we could also meet tomorrow.");
+        }
+        if (lang == 0 || lang == 2 || lang == 3) {
+          example(
+              messages,
+              style,
+              "मैं कल शाम को आऊँगी। आज टाइम नहीं है। रुको, मैं आज ही आऊँगी, कल की जगह।",
+              lang == 3 ? "Main aaj shaam ko aaungi." : "मैं आज शाम को आऊँगी।");
+          if (lang == 3 || lang == 2)
+            example(
+                messages,
+                style,
+                "रोहन आज आएगा। मैं कल आऊँगा, शायद आज भी आ सकूँ।",
+                lang == 3
+                    ? "Rohan aaj aayega. Main kal aaunga, shayad aaj bhi aa sakun."
+                    : "रोहन आज आएगा। मैं कल आऊँगा, शायद आज भी आ सकूँ।");
+        }
+      }
+      if (style != 4) {
+        if (lang < 2 && style != 3)
+          example(
+              messages,
+              style,
+              "He don't know how to push the changes to the get hub repository.",
+              "He doesn’t know how to push the changes to the GitHub repository.");
+        if ((lang == 0 || lang == 3) && style != 3) {
+          example(
+              messages,
+              style,
+              "Main kal aaunga, aaj time nahi hai. Nahi ruko, main aaj hi aa sakta hoon kal ki"
+                  + " jagah.",
+              "Main aaj hi aa sakta hoon.");
+          example(
+              messages,
+              style,
+              "Yaar woh jo file hai na budget waali woh matlab Neha ko bhej dena aaj please.",
+              "Yaar, aaj budget wali file Neha ko bhej dena, please.");
+        }
+        if (lang == 2 && style != 3)
+          example(
+              messages,
+              style,
+              "वो जो रिपोर्ट है ना उसे मतलब आज नेहा को भेज देना प्लीज़।",
+              "आज नेहा को रिपोर्ट भेज देना, प्लीज़।");
+      }
+      messages.put(speech(raw, words, style != 4 && !words.isEmpty()));
+      JSONObject payload =
+          new JSONObject()
+              .put("model", backup ? BACKUP : EDITOR)
+              .put("messages", messages)
+              .put("temperature", 0.15)
+              .put(
+                  "reasoning_effort",
+                  pass > 0 || TextRules.careful(raw, lang, style) ? "medium" : "low")
+              .put("include_reasoning", false)
+              .put("max_completion_tokens", 4096);
+      try {
+        JSONObject r =
+            call(
+                "chat/completions",
+                "application/json",
+                bytes(payload.toString()),
+                null,
+                new byte[0]);
+        JSONObject choice = r.getJSONArray("choices").getJSONObject(0);
+        Object value = choice.getJSONObject("message").opt("content");
+        String output = value instanceof String ? ((String) value).trim() : "";
+        if (!"stop".equals(choice.optString("finish_reason", "stop"))
+            || output.isEmpty()
+            || output.contains("<think>")
+            || output.startsWith("```")
+            || output.length() > Math.max(130, 4 * raw.length())) {
+          backup = true;
+          continue;
+        }
+        if (TextRules.needsRevision(raw, output, style)) continue;
+        return TextRules.replaceWords(output, words);
+      } catch (EditorUnavailable | JSONException failure) {
+        backup = true;
       }
     }
-    messages.put(speech(raw, words, style != 4 && !words.isEmpty()));
-    JSONObject payload =
-        new JSONObject()
-            .put("model", EDITOR)
-            .put("messages", messages)
-            .put("temperature", 0.15)
-            .put("reasoning_effort", "low")
-            .put("include_reasoning", false)
-            .put("max_completion_tokens", 4096);
-    JSONObject r =
-        call("chat/completions", "application/json", bytes(payload.toString()), null, new byte[0]);
-    JSONObject choice = r.getJSONArray("choices").getJSONObject(0);
-    if (!"stop".equals(choice.optString("finish_reason", "stop"))) throw new IOException();
-    String output = choice.getJSONObject("message").getString("content").trim();
-    if (output.isEmpty()) throw new IOException();
-    return TextRules.replaceWords(TextRules.clean(raw, output), words);
+    throw new IOException("No reliable edit");
   }
 }

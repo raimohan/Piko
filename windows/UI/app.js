@@ -32,7 +32,7 @@ const tints = [
 ];
 const modes = ["System", "Light", "Dark"];
 const languages = ["Auto", "English", "Hindi", "Hinglish"];
-const styles = ["Natural", "Casual", "Formal", "List", "Verbatim"];
+const styles = ["Smart", "Casual", "Formal", "List", "Verbatim"];
 const hotkeys = ["Ctrl + Alt + Space", "Ctrl + Shift + Space", "Ctrl + Alt + P", "Alt + Shift + P"];
 const examples = [
   ["", "I’ll come tomorrow. Wait, ", "I can come today instead.", "I’ll come today."],
@@ -370,7 +370,7 @@ function choose(id) {
       "Writing style",
       styles,
       [
-        "Clean up speech and keep your final choice",
+        "Rewrite rough speech, fix grammar and keep your final choice",
         "Relaxed, everyday messages",
         "Professional sentences",
         "One bullet for each point",
@@ -616,7 +616,7 @@ function act(command) {
     case "help":
       popup(
         "Using Piko",
-        `<p>Set your Groq key once. Click Start dictation to dictate here, or place the cursor in another app and press ${hotkeys[p.shortcut]}.</p><p>Press the shortcut again to finish. Press Esc to cancel. To change a plan as you speak, say “wait” or “actually” and give your final choice. Use Verbatim to keep your words.</p><p>Enable Floating mic to use Piko with your mouse. Drag to move it. Right-click the mic to hide it.</p><p>Closing the window keeps Piko in the system tray. Right-click its tray icon and choose Quit Piko to exit.</p>`,
+        `<p>Set your Groq key once. Use Smart for grammar, names and changes of mind. Click Start dictation to dictate here, or place the cursor in another app and press ${hotkeys[p.shortcut]}.</p><p>Press the shortcut again to finish. Press Esc to cancel. To change a plan as you speak, say “wait” or “actually” and give your final choice. Use Verbatim to keep your words.</p><p>Enable Floating mic to use Piko with your mouse. Drag to move it. Right-click the mic to hide it.</p><p>Closing the window keeps Piko in the system tray. Right-click its tray icon and choose Quit Piko to exit.</p>`,
       );
       break;
     default:

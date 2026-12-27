@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e8f2ff">
+  <meta name="description" content="Piko is an open-source voice typing app for Android, Windows and macOS. Dictate in English, Hindi, or Hinglish, change your mind mid-sentence, and see your words take shape.">
+  <meta property="og:title" content="Piko — You speak. Piko types.">
+  <meta property="og:description" content="Open-source voice typing for Android, Windows and macOS. See how Piko turns a spoken thought into a finished message.">
+  <meta property="og:image" content="assets/piko-flight.webp">
+  <title>Piko — Voice typing for Android, Windows and macOS</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/jakarta.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" as="image" href="assets/sky.webp">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+ <defs>
+ <symbol id="mic" viewBox="0 0 24 24"><path d="M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z"/><path d="M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M12 21.5C17.2467 21.5 21.5 17.2467 21.5 12C21.5 6.75329 17.2467 2.5 12 2.5C6.75329 2.5 2.5 6.75329 2.5 12C2.5 13.3377 2.66372 14.5604 3.1189 15.6954C3.81756 17.4374 3.68195 18.9241 2.5 20.5C3.86146 21.1644 5.86811 21.1419 7 20.0725C8.45323 20.9748 10.1636 21.5 12 21.5Z"/><path d="M12.2 12.0002H12M7.69961 11.9999H7.49961M16.6996 11.9999H16.4996M12.4 12.0002C12.4 12.2212 12.2209 12.4002 12 12.4002C11.7791 12.4002 11.6 12.2212 11.6 12.0002C11.6 11.7793 11.7791 11.6002 12 11.6002C12.2209 11.6002 12.4 11.7793 12.4 12.0002ZM7.89961 11.9999C7.89961 12.2208 7.72052 12.3999 7.49961 12.3999C7.2787 12.3999 7.09961 12.2208 7.09961 11.9999C7.09961 11.7789 7.2787 11.5999 7.49961 11.5999C7.72052 11.5999 7.89961 11.7789 7.89961 11.9999ZM16.8996 11.9999C16.8996 12.2208 16.7205 12.3999 16.4996 12.3999C16.2787 12.3999 16.0996 12.2208 16.0996 11.9999C16.0996 11.7789 16.2787 11.5999 16.4996 11.5999C16.7205 11.5999 16.8996 11.7789 16.8996 11.9999Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976"/><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z"/></symbol>
+<symbol id="lists" viewBox="0 0 24 24"><path d="M8 5.5L20 5.5"/><path d="M8 12.5L20 12.5"/><path d="M8 19.5L20 19.5"/><path d="M4.375 5.5H4.25M4.5 5.5C4.5 5.63807 4.38807 5.75 4.25 5.75C4.11193 5.75 4 5.63807 4 5.5C4 5.36193 4.11193 5.25 4.25 5.25C4.38807 5.25 4.5 5.36193 4.5 5.5Z"/><path d="M4.375 12.5H4.25M4.5 12.5C4.5 12.6381 4.38807 12.75 4.25 12.75C4.11193 12.75 4 12.6381 4 12.5C4 12.3619 4.11193 12.25 4.25 12.25C4.38807 12.25 4.5 12.3619 4.5 12.5Z"/><path d="M4.375 19.5H4.25M4.5 19.5C4.5 19.6381 4.38807 19.75 4.25 19.75C4.11193 19.75 4 19.6381 4 19.5C4 19.3619 4.11193 19.25 4.25 19.25C4.38807 19.25 4.5 19.3619 4.5 19.5Z"/></symbol>
+<symbol id="language" viewBox="0 0 24 24"><path d="M2,12 a10,10 0 1 1 20,0 a10,10 0 1 1 -20,0"/><path d="M8 12C8 18 12 22 12 22C12 22 16 18 16 12C16 6 12 2 12 2C12 2 8 6 8 12Z"/><path d="M21 15H3"/><path d="M21 9H3"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M7.99978 3.5H6.60021C4.43183 3.5 3.34764 3.5 2.67399 4.17362C2.00034 4.84724 2.00029 5.93144 2.00021 8.09982L2 13.3998C1.99992 15.5684 1.99987 16.6526 2.67353 17.3263C3.34719 18 4.43146 18 6.6 18H8.95042C10.4329 18 11.7092 19.0464 11.9999 20.5V5.5C11.0556 4.24097 9.99989 3.5 7.99978 3.5Z"/><path d="M16.0001 3.5H17.3997C19.5681 3.5 20.6523 3.5 21.3259 4.17362C21.9996 4.84724 21.9996 5.93144 21.9997 8.09982L21.9999 13.3998C22 15.5684 22 16.6526 21.3264 17.3263C20.6527 18 19.5684 18 17.3999 18H15.0495C13.567 18 12.2907 19.0464 12 20.5V5.5C12.9443 4.24097 14 3.5 16.0001 3.5Z"/></symbol>
+<symbol id="privacy" viewBox="0 0 24 24"><path d="M18.7088 3.49534C16.8165 2.55382 14.5009 2 12 2C9.4991 2 7.1835 2.55382 5.29116 3.49534C4.36318 3.95706 3.89919 4.18792 3.4496 4.91378C3 5.63965 3 6.34248 3 7.74814V11.2371C3 16.9205 7.54236 20.0804 10.173 21.4338C10.9067 21.8113 11.2735 22 12 22C12.7265 22 13.0933 21.8113 13.8269 21.4338C16.4576 20.0804 21 16.9205 21 11.2371L21 7.74814C21 6.34249 21 5.63966 20.5504 4.91378C20.1008 4.18791 19.6368 3.95706 18.7088 3.49534Z"/><path d="M9 11.5C9 11.5 10.4079 11.7519 11 13.5C11 13.5 12.5 10.5 15 9.5"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M12 3V21"/><path d="M8 7V17"/><path d="M4 11V13"/><path d="M16 7V17"/><path d="M20 11V13"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z"/><path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 14L8.5 17.5L19 6.5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M18.9991 19L5 5.00098"/><path d="M19 5L5.00092 18.999"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><path d="M15.5 14.5C18.8137 14.5 21.5 11.8137 21.5 8.5C21.5 5.18629 18.8137 2.5 15.5 2.5C12.1863 2.5 9.5 5.18629 9.5 8.5C9.5 9.38041 9.68962 10.2165 10.0303 10.9697L2.5 18.5V21.5H5.5V19.5H7.5V17.5H9.5L13.0303 13.9697C13.7835 14.3104 14.6196 14.5 15.5 14.5Z"/><path d="M17.5 6.5L16.5 7.5"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><path d="M5 5H19Q22 5 22 8V16Q22 19 19 19H5Q2 19 2 16V8Q2 5 5 5 M6 9H6.1 M10 9H10.1 M14 9H14.1 M18 9H18.1 M6 12H6.1 M10 12H10.1 M14 12H14.1 M18 12H18.1 M9 15H15"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21.5 13.6A9.65 9.65 0 1 1 10.4 2.5A8 8 0 0 0 21.5 13.6Z"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3V15 M7 10L12 15L17 10 M3 15V17Q3 21 7 21H17Q21 21 21 17V15"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><path d="M17 17L21 21"/><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z"/></symbol>
+<symbol id="palette" viewBox="0 0 24 24"><path d="M12,2.4C6.1,2.4 2.4,6.6 2.4,12S6.6,21.6 11.7,21.6C13.6,21.6 14.2,20.2 13.6,18.8L13.3,18C12.6,16.2 13.8,14.8 15.4,14.8H17.7C20.4,14.8 21.6,13.2 21.6,10.9C21.6,6.1 17.2,2.4 12,2.4Z"/><path d="M5.6,12a1.35,1.35 0,1 0,2.7 0a1.35,1.35 0,1 0,-2.7 0M8.3,7.8a1.35,1.35 0,1 0,2.7 0a1.35,1.35 0,1 0,-2.7 0M13.7,8.2a1.35,1.35 0,1 0,2.7 0a1.35,1.35 0,1 0,-2.7 0" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7C5.6.7.4 5.9.4 12.3c0 5.12 3.32 9.47 7.93 11 .58.11.8-.25.8-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.05-.73.08-.72.08-.72 1.17.09 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.39.95.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.46-2.31 1.19-3.12-.12-.3-.52-1.48.12-3.08 0 0 .97-.31 3.19 1.19a11.13 11.13 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.45-2.72 5.43-5.31 5.72.42.36.8 1.07.8 2.16v3.2c0 .31.22.68.8.56a11.6 11.6 0 0 0 7.9-11C23.62 5.9 18.41.7 12 .7Z"/></symbol>
+ <symbol id="macos" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2.5"/><path d="M9 21h6M12 17.5V21M9 14h6"/></symbol>
+ <symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 3.8 10.1 2.5v8.7H1zm10.5-1.5L23 .7v10.5H11.5zM1 12.6h9.1v8.8L1 20.1zm10.5 0H23v10.6l-11.5-1.6z"/></symbol>
+ <symbol id="android" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M1 18.1c.26-3.92 2.51-7.31 5.77-9.13L4.8 5.61a.58.58 0 1 1 1-.58L7.8 8.45a11.4 11.4 0 0 1 8.4 0l2-3.42a.58.58 0 1 1 1 .58l-1.97 3.36C20.49 10.8 22.74 14.17 23 18.1H1Zm5.81-3.24a1.02 1.02 0 1 0 0-2.04 1.02 1.02 0 0 0 0 2.04Zm10.38 0a1.02 1.02 0 1 0 0-2.04 1.02 1.02 0 0 0 0 2.04Z"/></symbol>
+ <symbol id="twinkle" viewBox="0 0 30 32"><path fill="currentColor" stroke="none" d="M15 0C16.7 11.7 18.2 13.1 30 16C18.2 18.3 16.8 20 15 32C12.7 20 11.6 18.4 0 16C11.6 13.8 12.7 11.7 15 0"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.9C6 3.5 7.5 2.8 8.6 3.5l11.3 7.1a1.65 1.65 0 0 1 0 2.8L8.6 20.5C7.5 21.2 6 20.5 6 19.1z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6m-3-15-4 18"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+ </defs>
+</svg>
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Piko home"><img src="assets/bird.webp" width="48" height="48" alt="">Piko<span>.</span></a>
+    <nav id="links" aria-label="Main navigation">
+      <a href="#demo">Demo</a>
+      <a href="#features">Features</a>
+      <a href="#setup">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="repo mobile" href="https://github.com/raimohan/Piko" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="repo desktop" href="https://github.com/raimohan/Piko" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+      <button class="btn ink" data-download>Get Piko <svg class="icon" aria-hidden="true"><use href="#download"/></svg></button>
+      <button class="square mobile menu-toggle" aria-label="Open navigation" aria-controls="links" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="home" aria-labelledby="title">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="wrap hero-layout">
+      <div class="lead">
+        <div class="intro"><svg class="icon" aria-hidden="true"><use href="#audio"/></svg> <span>Free &amp; open source</span></div>
+        <h1 id="title">You speak.<br><span>Piko types.</span></h1>
+        <p>Turn your voice into polished text across your apps. Pause, restart, or change your mind mid-sentence. Piko keeps up.</p>
+        <div class="buttons">
+          <button class="btn blue" data-download><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Download Piko</button>
+          <a href="#demo" class="btn glass" id="try"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Try the demo</a>
+        </div>
+        <div class="platforms"><span><svg class="icon" aria-hidden="true"><use href="#windows"/></svg> Windows</span><i></i><span><svg class="icon" aria-hidden="true"><use href="#android"/></svg> Android</span><i></i><span><svg class="icon" aria-hidden="true"><use href="#macos"/></svg> macOS</span></div>
+      </div>
+      <div class="sky-stage" aria-label="Piko recording bar preview">
+        <div class="flight">
+          <svg class="trail" aria-hidden="true" viewBox="0 0 380 160" fill="none">
+            <defs><linearGradient id="run"><stop stop-color="#4561fa" stop-opacity="0"/><stop offset=".38" stop-color="#4561fa" stop-opacity=".65"/><stop offset="1" stop-color="#4561fa" stop-opacity=".95"/></linearGradient></defs>
+            <path d="M0 120C68 132 178 100 163 44C152 2 86 15 97 67C112 141 268 156 378 53" stroke="url(#run)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 10"/>
+          </svg>
+          <div class="plumage">
+            <div class="bird">
+              <img src="assets/piko-flight.webp" fetchpriority="high" width="990" height="990" alt="Piko, a little blue songbird, flying through the clouds">
+              <svg class="chirp" viewBox="0 0 88 104" aria-hidden="true"><path d="M12 35 36 5"/><path d="M30 53 75 39"/><path d="M27 74 62 86"/></svg>
+            </div>
+          </div>
+          <div class="stars" aria-hidden="true"><i><svg class="icon" aria-hidden="true"><use href="#twinkle"/></svg></i><i><svg class="icon" aria-hidden="true"><use href="#twinkle"/></svg></i><i><svg class="icon" aria-hidden="true"><use href="#twinkle"/></svg></i><i><svg class="icon" aria-hidden="true"><use href="#twinkle"/></svg></i><i><svg class="icon" aria-hidden="true"><use href="#twinkle"/></svg></i><i><svg class="icon" aria-hidden="true"><use href="#twinkle"/></svg></i></div>
+        </div>
+        <div class="mini" id="mini">
+          <div id="bar" class="bar">
+            <button class="discard" aria-label="Cancel sample"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+            <button class="signal" aria-label="Pause sample animation"><span id="wave" aria-hidden="true"></span><span id="clock" aria-hidden="true">0:02</span></button>
+            <button class="finish" aria-label="See the finished sample"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></button>
+          </div>
+          <div class="done" hidden><button aria-label="Play recording bar sample again" id="repeat"><svg class="icon" aria-hidden="true"><use href="#replay"/></svg></button><span>I’ll come today.</span></div>
+          <button class="start" hidden><svg class="icon" aria-hidden="true"><use href="#mic"/></svg> Play sample</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="wrap block demo" aria-labelledby="demo-heading">
+    <div class="center reveal">
+      <h2 id="demo-heading">See Piko <em>in action.</em></h2>
+      <p>Pick a sample and watch Piko turn spoken words into a finished thought.</p>
+    </div>
+    <div class="examples reveal">
+      <div role="group" class="tabs sample-tabs" aria-label="Dictation examples">
+        <button aria-pressed="true" data-example="message"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg> Message</button>
+        <button aria-pressed="false" data-example="mail"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg> Email</button>
+        <button aria-pressed="false" data-example="notes"><svg class="icon" aria-hidden="true"><use href="#lists"/></svg> List</button>
+        <button aria-pressed="false" data-example="hinglish"><svg class="icon" aria-hidden="true"><use href="#language"/></svg> Hinglish</button>
+        <button aria-pressed="false" data-example="names"><svg class="icon" aria-hidden="true"><use href="#book"/></svg> Names</button>
+      </div>
+      <div class="paper">
+        <div class="sample-cell spoken">
+          <div class="cell-head"><div><svg class="icon" aria-hidden="true"><use href="#mic"/></svg> You say</div><button id="demo-replay" class="small-action"><svg class="icon" aria-hidden="true"><use href="#replay"/></svg> Replay</button></div>
+          <p id="speech">I’ll come tomorrow. Actually, wait, I can come today instead.</p>
+        </div>
+        <div class="sample-cell clean">
+          <div class="cell-head"><div><img src="assets/bird.webp" width="34" height="34" alt="">Piko types</div><button id="demo-copy" class="small-action"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg> <span>Copy</span></button></div>
+          <p id="output" aria-live="polite">I’ll come today.</p>
+        </div>
+      </div>
+      <div class="demo-caption"><span id="explain">Piko keeps your final choice when you change your mind.</span><span class="mic-note"><svg class="icon" aria-hidden="true"><use href="#privacy"/></svg> Sample text only. Your mic stays off.</span></div>
+    </div>
+  </section>
+
+  <section id="features" class="features" aria-labelledby="features-heading">
+    <div class="wrap feature-layout">
+      <div class="feature-info reveal">
+        <h2 id="features-heading">One voice.<br><em>Three platforms.</em></h2>
+        <p>Use Piko Keyboard on Android or keep your usual keyboard and tap the floating mic.</p>
+        <div class="feature-choices" role="group" aria-label="App features">
+          <button data-feature="home" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#mic"/></svg> <span>Type where you are<small>Tap the keyboard mic on Android or use a desktop shortcut. Check the words before you send.</small></span></button>
+          <button data-feature="words" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#book"/></svg> <span>Teach Piko your words<small>Save a name like “Shriya” to help with “Shreeya”. Add a spoken alias when you know exactly how a word should look.</small></span></button>
+          <button data-feature="mac" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#macos"/></svg> <span>Dictate on Mac<small>Place your cursor in a text box and press Control + Option + Space. The mic stays handy in the menu bar.</small></span></button>
+          <button data-feature="themes" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#palette"/></svg> <span>Make it yours<small>Choose System, Light, or Dark and one of eight accents. The recording bar stays pure black in every theme.</small></span></button>
+          <button data-feature="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#lists"/></svg> <span>Choose your writing style<small>Use Smart to fix grammar and resolve a change of plan, Formal for email, List for notes or Verbatim for exact words.</small></span></button>
+        </div>
+      </div>
+      <div class="screens reveal" id="screens" data-scene="home">
+        <div class="screen-bg"></div>
+        <div class="screens-inner">
+          <button class="screen desktop-shot" aria-label="Enlarge Windows screenshot"><img src="assets/windows-home.png" alt="Piko for Windows in light mode" width="1100" height="756" loading="lazy"></button>
+          <button class="screen phone-shot" aria-label="Enlarge Android screenshot"><img src="assets/android-home.png" alt="Piko for Android in light mode" width="780" height="1688" loading="lazy"></button>
+        </div>
+        <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#search"/></svg> Select a screen to enlarge</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup" class="wrap block setup" aria-labelledby="setup-heading">
+    <div class="center reveal">
+      <h2 id="setup-heading">Your first <em>dictation.</em></h2>
+      <p>Choose a device to get started.</p>
+    </div>
+    <div class="tabs setup-tabs reveal" role="group" aria-label="Choose a device">
+      <button aria-pressed="true" data-device="windows"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg> Windows</button>
+      <button aria-pressed="false" data-device="macos"><svg class="icon" aria-hidden="true"><use href="#macos"/></svg> macOS</button>
+      <button aria-pressed="false" data-device="android"><svg class="icon" aria-hidden="true"><use href="#android"/></svg> Android</button>
+    </div>
+    <div class="steps reveal" id="steps">
+      <ol>
+        <li><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></div><h3>Install Piko</h3><p id="install-help">Run the MSI on a Windows 10 or 11 PC with an x64 processor. Open Piko from the Start menu.</p></li>
+        <li><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#key"/></svg></div><h3>Connect Groq</h3><p>Create a <a href="https://console.groq.com/keys" target="_blank" rel="noopener">personal Groq key</a>. Add it in Piko’s settings and allow microphone access. No Piko account needed.</p></li>
+        <li><div class="step-icon" id="shortcut-icon"><svg class="icon" aria-hidden="true"><use href="#keyboard"/></svg></div><h3>Start talking</h3><p id="record-help">Place your cursor in a text field. Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd> to start and again to finish. Press <kbd>Esc</kbd> to discard.</p></li>
+      </ol>
+      <button class="btn blue" data-download id="device-button"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> <span>Get Piko for Windows</span></button>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap faq block" aria-labelledby="faq-heading">
+    <div class="faq-title reveal">
+      <h2 id="faq-heading">Good to <em>know.</em></h2>
+      <p>Have another question? <a href="https://github.com/raimohan/Piko/issues" target="_blank" rel="noopener">Ask on GitHub</a>.</p>
+    </div>
+    <div class="questions reveal">
+      <details><summary>Is Piko free to use?</summary>
+        <p>The apps are free and <a href="LICENSE.txt" target="_blank" rel="noopener">MIT licensed</a>. Voice processing runs on Groq using your own API key. Your <a href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener">Groq plan and usage limits</a> apply. Piko has no subscription or sign-in.</p></details>
+      <details><summary>Which languages and styles can I use?</summary>
+        <p>Choose Auto, English, Hindi in Devanagari, or Hinglish in Latin letters. Smart, Casual, Formal, and List clean up your speech. Verbatim keeps false starts and skips pronunciation guesses. Preferred spellings and script conversion can still apply.</p></details>
+      <details><summary>What happens to my voice and text?</summary>
+        <p>When you dictate, Piko sends audio and spelling hints directly to Groq for transcription. Editing also sends the transcript and dictionary. Existing text in other apps stays on your device. Read <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Groq’s data controls</a> for its processing terms.</p>
+        <p>Recordings are temporary. You can turn off local history or clear the last 80 saved dictations. Devices keep separate histories and dictionaries. Piko protects your key with Android Keystore, Windows DPAPI or macOS Keychain.</p></details>
+      <details><summary>Can I use Piko offline?</summary>
+        <p>Piko Keyboard works offline for typing, suggestions, emoji and GIFs. Voice dictation needs an internet connection and your Groq key. Groq runs Whisper Large v3 Turbo for speech recognition and GPT-OSS 120B for editing, with a 20B fallback. You can still browse saved history and manage your dictionary offline.</p></details>
+      <details><summary>How does Piko Keyboard work?</summary>
+        <p>On Android, open Piko Keyboard in the app, enable it, then choose it in the Android keyboard picker. Tap the globe to switch between English and Hindi. Hold the spacebar to switch keyboards. The keyboard mic can insert text without overlay or Accessibility access.</p>
+        <p>In Clipboard, choose Show recent screenshots if you want to paste images. Allow all photos for automatic updates or select individual screenshots on supported phones. The panel shows up to 12 captures from the last 24 hours and only checks while open.</p></details>
+      <details><summary>Where does the floating mic work?</summary>
+        <p>On Android, choose Insert at cursor with the optional Accessibility service or Copy and paste with overlay permission. On Windows and Mac, use the floating mic or the global keyboard shortcut. Grant Accessibility access to insert text on Mac. Piko can briefly use the clipboard when the editor needs a paste. Piko skips recognized password fields. Some custom or protected editors require a manual paste.</p>
+        <p>The mic starts only when you ask. Recordings stop after three minutes, and Piko leaves sending the message to you.</p></details>
+      <details><summary>Can Piko get names or corrections wrong?</summary>
+        <p>Yes. Piko uses context and your dictionary to suggest likely spellings. It skips a sound-alike hint when two saved names match. Compare the original transcript with the edit and double-check important names, dates, and numbers.</p></details>
+      <details><summary>How do I get new versions?</summary>
+        <p>All three apps check <a href="https://github.com/raimohan/Piko/releases" target="_blank" rel="noopener">GitHub Releases</a> on startup and about every five minutes while open, including the Windows tray and Mac menu bar. You can turn off automatic checks or select Check for updates in Settings. The notice opens the release page so you can choose when to install.</p></details>
+    </div>
+  </section>
+  <section class="closing" aria-labelledby="outro">
+    <div class="wrap center reveal">
+      <img class="outro-bird" src="assets/bird.webp" width="85" height="85" alt="">
+      <h2 id="outro">Give your keyboard a break.</h2>
+      <div class="buttons"><button class="btn blue" data-download><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Download Piko</button><a class="btn glass" href="https://github.com/raimohan/Piko" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> View on GitHub</a></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#home" aria-label="Piko home"><img src="assets/bird.webp" width="38" height="38" alt="">Piko<span>.</span></a>
+  <span>Built by <a href="https://github.com/raimohan" target="_blank" rel="noopener">raimohan</a></span>
+  <div class="foot-links">
+    <a href="https://github.com/raimohan/Piko/archive/refs/heads/main.zip">Source code</a>
+    <a href="https://github.com/raimohan/Piko/releases" target="_blank" rel="noopener">Releases</a>
+    <button id="privacy-btn">Privacy</button>
+    <button id="motion" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg> <span>Pause motion</span></button>
+  </div>
+</footer>
+
+<dialog id="download-modal" aria-labelledby="download-title">
+  <div class="dialog-body">
+    <button class="square close" aria-label="Close downloads"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <img src="assets/bird.webp" alt="" width="59" height="59">
+    <h2 id="download-title">Download Piko</h2>
+    <p>Android 1.3.1 · Windows and macOS 1.2.1</p>
+    <div class="builds">
+      <a href="../Installers/Piko-Windows-x64.msi" download data-build="windows"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg> <span>Windows<small>Windows 10/11 x64 · MSI</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+      <a href="../Installers/Piko-macOS-Universal.zip" download data-build="macos"><svg class="icon" aria-hidden="true"><use href="#macos"/></svg> <span>macOS<small>13.3+ · Intel and Apple silicon · ZIP</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+      <a href="../Installers/Piko-Android.apk" download data-build="android"><svg class="icon" aria-hidden="true"><use href="#android"/></svg> <span>Android<small>Android 10+ · APK</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+    </div>
+    <p class="build-note">Voice requires your own Groq key. Test builds. Windows is unsigned and macOS is ad hoc signed without Apple notarization. Android upgrades require the same signing key.</p>
+    <div class="build-links"><a href="https://github.com/raimohan/Piko/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> Source ZIP</a><a href="../Installers/SHA256SUMS.txt" target="_blank" rel="noopener">Checksums</a><a id="setup-link" href="#setup">Setup guide</a></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="Full-size app screenshot">
+  <button class="square close" aria-label="Close screenshot"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  <img alt="">
+</dialog>
+<dialog id="privacy-info" aria-labelledby="privacy-title">
+  <div class="dialog-body">
+    <button class="square close" aria-label="Close privacy information"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="privacy-title">Privacy at Piko</h2>
+    <h3>On this site</h3>
+    <p>The demo plays written examples in your browser. It doesn’t record audio, connect to Groq, or ask for your API key. The site uses local fonts and images and has no analytics scripts. It remembers a motion preference if you change it.</p>
+    <h3>When you use the app</h3>
+    <p>Audio, transcripts, and dictionary hints are processed by Groq. Piko saves the key on your device, keeps history locally if you want it, and checks GitHub for updates. Update checks never include your API key or dictations.</p>
+    <p>Mac stores your key in Keychain and your dictionary and history in Application Support. The optional insertion feature uses Accessibility. Clipboard managers may keep pasted text.</p>
+    <p>To erase saved history, use Clear history. Remove your key separately in Settings. On Windows, uninstalling leaves the profile in <code>%LOCALAPPDATA%\Piko\Voice</code>. Quit Piko before removing that folder.</p>
+    <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Groq data controls</a>
+    <h3>Site credits</h3>
+    <p><a href="assets/Plus-Jakarta-Sans.txt" target="_blank" rel="noopener">Plus Jakarta Sans</a> and adapted <a href="assets/Hugeicons.txt" target="_blank" rel="noopener">Hugeicons</a> match the type and icons used in the apps.</p>
+  </div>
+</dialog>
+<div role="status" class="sr" id="status"></div>
+</body>
+</html>

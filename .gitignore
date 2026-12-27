@@ -1,0 +1,45 @@
+# Local configuration and signing materials
+.env
+.env.*
+local.properties
+keystore.properties
+*.keystore
+*.jks
+*.pem
+*.p12
+*.pfx
+*.key
+*.snk
+
+# Local tools
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.vs/
+*.iml
+*.user
+*.suo
+__pycache__/
+.venv/
+
+# Build outputs and distribution packages
+.gradle/
+.kotlin/
+build/
+bin/
+obj/
+artifacts/
+*.apk
+*.aab
+*.msi
+*.wixpdb
+*.wixobj
+*.log
+*.zip
+
+# Versioned test builds published with this repository
+!Installers/Piko-Android.apk
+!Installers/Piko-Windows-x64.msi
+!Installers/Piko-macOS-Universal.zip
+macos/build-field-test

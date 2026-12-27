@@ -1,0 +1,20 @@
+name: Suggest a feature
+description: Describe an improvement to Piko.
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and input method
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Use an example with fictional text and no API keys.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would you like it to work?
+    validations:
+      required: true

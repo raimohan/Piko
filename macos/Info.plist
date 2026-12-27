@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleIdentifier</key><string>in.piko.mac</string>
+  <key>CFBundleName</key><string>Piko</string>
+  <key>CFBundleDisplayName</key><string>Piko</string>
+  <key>CFBundleExecutable</key><string>Piko</string>
+  <key>CFBundleIconFile</key><string>Piko.icns</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.2.1</string>
+  <key>CFBundleVersion</key><string>4</string>
+  <key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>
+  <key>LSMinimumSystemVersion</key><string>13.3</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+  <key>LSMultipleInstancesProhibited</key><true/>
+  <key>NSPrincipalClass</key><string>NSApplication</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Piko records your voice when you start dictation and sends the clip to Groq for transcription.</string>
+  <key>NSAccessibilityUsageDescription</key>
+  <string>When you enable Insert at cursor, Piko uses Accessibility to insert the result in the original text field.</string>
+  <key>NSHumanReadableCopyright</key><string>© 2026 raimohan. MIT License.</string>
+</dict>
+</plist>

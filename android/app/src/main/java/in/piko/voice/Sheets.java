@@ -142,7 +142,7 @@ final class Sheets {
               "Hindi and English in Latin letters"
             }
             : new String[] {
-              "Keep the final choice when you correct yourself",
+              "Rewrite rough speech, fix grammar and keep your final choice",
               "Relaxed, everyday messages",
               "Polished, professional sentences",
               "Organize thoughts into bullet points",
@@ -616,6 +616,10 @@ final class Sheets {
   void privacy() {
     open("Privacy & permissions");
     para(
+        "Piko Keyboard works without Accessibility. Typing suggestions and GIFs stay local. The"
+            + " keyboard only reads the clipboard when you choose Paste. Password fields disable"
+            + " voice and suggestions. Dictating sends your audio and dictionary to Groq.");
+    para(
         "Automatic update checks contact GitHub every five minutes while Piko is open. You can turn"
             + " them off in Settings. Your recordings, dictionary and key stay out of these"
             + " requests.");
@@ -649,6 +653,9 @@ final class Sheets {
 
   void help() {
     open("Using Piko");
+    para(
+        "For a full keyboard, open Piko Keyboard on Home. Enable it and choose it in Android. Hold"
+            + " the spacebar to switch keyboards. The floating mic works independently.");
     para("1. Set your language and style under the mic. Pick Hinglish for Hindi in Latin letters.");
     para(
         "2. Tap to speak. Correct yourself out loud and tap Done. You can compare, edit, copy or"

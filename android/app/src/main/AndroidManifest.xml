@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
@@ -17,6 +20,15 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <service android:name="in.piko.voice.PikoKeyboard" android:label="@string/keyboard_label"
+            android:permission="android.permission.BIND_INPUT_METHOD" android:exported="true">
+            <intent-filter><action android:name="android.view.InputMethod"/></intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/input_method"/>
+        </service>
+        <provider android:name="in.piko.voice.ReactionProvider" android:authorities="in.piko.dictation.reactions"
+            android:exported="false" android:grantUriPermissions="true" />
+        <activity android:name="in.piko.voice.KeyboardSettings" android:exported="true"
+            android:excludeFromRecents="true" android:theme="@android:style/Theme.NoDisplay"/>
         <service android:name="in.piko.voice.FloatService" android:exported="false" android:foregroundServiceType="microphone"/>
         <service android:name="in.piko.voice.TypingService" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:label="@string/service_label">
             <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>

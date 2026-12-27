@@ -25,6 +25,7 @@ namespace Piko
             public HttpStatusCode Code = HttpStatusCode.OK;
             public int calls;
             public string Reply;
+            public Queue<HttpResponseMessage> Sequence = new Queue<HttpResponseMessage>();
             protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage msg, CancellationToken ct)
             {
                 ct.ThrowIfCancellationRequested();
@@ -35,6 +36,7 @@ namespace Piko
                 Check(!Content.Contains("unit-fixture"), "no key in payload");
                 calls++;
                 Path = msg.RequestUri.AbsolutePath;
+                if (Sequence.Count>0) return Sequence.Dequeue();
                 return new HttpResponseMessage(Code) { Content = new StringContent(Reply) };
             }
         }
@@ -119,7 +121,7 @@ namespace Piko
             Check((await api.Polish(raw, t)) == "I’ll come today.", "final");
             Check(wire.Path == "/openai/v1/chat/completions", "completion path");
             var obj = JObject.Parse(wire.Content);
-            Check((string)obj["model"] == Groq.Editor && (string)obj["reasoning_effort"] == "low" && !(bool)obj["include_reasoning"], "model");
+            Check((string)obj["model"] == Groq.Editor && (string)obj["reasoning_effort"] == "medium" && !(bool)obj["include_reasoning"], "model");
             Check(JObject.Parse((string)obj["messages"].Last["content"])["speech"].ToString() == raw, "complete input");
             Check(obj["messages"].Count() > 2 && obj["messages"].Any(m => ((string)m["content"]).Contains("Maybe")), "repair examples");
             for (int l = 0; l < 4; l++)
@@ -128,6 +130,32 @@ namespace Piko
                     var text = Groq.Rules(l, i);
                     Check(text.Contains("entire dictation") && text.Contains("last definite choice") && text.Contains("uncertain alternatives"), "correction");
                 }
+            HttpResponseMessage Edited(string content) =>
+                new HttpResponseMessage(HttpStatusCode.OK){Content = new StringContent(
+                    new JObject{{"choices",new JArray(new JObject{{"finish_reason","stop"},{"message",new JObject{{"content",content}}}})}}.ToString())};
+            var names = new List<Word>{new Word("Anirudh","Anirudh")};
+            Check(SpellingHints.Find("Meet Aniradh",names)["Aniradh"]=="Anirudh","nearby spelling");
+            names.Add(new Word("Aniridh","Aniridh"));
+            Check(!SpellingHints.Find("Meet Aniradh",names).Any(),"skip ambiguous spelling");
+            Check(!Groq.NeedsRevision("Shayad main aaj aa sakun.","Shayad main aaj aa sakun.",0),"tentative plans");
+            foreach (var pair in new[] {
+                (raw, "I’ll come today."),
+                ("Main kal aaunga. Nahi ruko, main aaj aaunga.","Main aaj aaunga."),
+                ("मैं कल आऊँगी। रुको, आज आऊँगी।","मैं आज आऊँगी।"),
+                ("Meet at four, sorry five.","Meet at five."),
+                ("He don't know how to push to the get hub repository.","He doesn’t know how to push to the GitHub repository.")
+            }) {
+                int first=wire.calls;
+                wire.Sequence.Enqueue(Edited(pair.Item1));
+                wire.Sequence.Enqueue(Edited(pair.Item2));
+                Check(await api.Polish(pair.Item1,t)==pair.Item2,"second pass");
+                Check(wire.calls==first+2 && (string)JObject.Parse(wire.Content)["reasoning_effort"]=="medium","bounded retry");
+                Check(!Groq.NeedsRevision(pair.Item1,pair.Item1,4),"verbatim no correction");
+            }
+            wire.Sequence.Enqueue(new HttpResponseMessage(HttpStatusCode.Forbidden));
+            wire.Sequence.Enqueue(Edited("Hello."));
+            Check(await api.Polish("Hello",t)=="Hello." && (string)JObject.Parse(wire.Content)["model"]=="openai/gpt-oss-20b","fallback");
+            Check((string)api.Request("Hello")["reasoning_effort"]=="low","fast simple edit");
             int prior = wire.calls;
             Check((await new Groq("unit-fixture", 1, 4, profile.words, http).Polish(raw, t)) == raw && prior == wire.calls, "verbatim bypass");
             var hi = new Groq("unit-fixture", 3, 1, profile.words, http);

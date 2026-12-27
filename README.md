@@ -1,78 +1,128 @@
 <p align="center">
-  <img src="windows/UI/piko.png" width="80" alt="">
-</p>
-
-<h1 align="center">Piko</h1>
-
-<p align="center">
-  Voice typing for Android and Windows. An open-source alternative to Wispr Flow.<br>
-  Built by <a href="https://github.com/raimohan">@raimohan</a>
+  <img src="docs/brand/piko.png" width="100%" alt="Piko. You speak. Piko types.">
 </p>
 
 <p align="center">
-  <a href="https://github.com/raimohan/Piko/releases">Releases</a> ·
-  <a href="docs/screenshots/README.md">Screenshots</a> ·
-  <a href="docs/privacy.md">Privacy</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a>
+  <a href="https://github.com/raimohan/Piko/actions/workflows/checks.yml"><img alt="Piko checks" src="https://github.com/raimohan/Piko/actions/workflows/checks.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/raimohan/Piko/releases"><img alt="Release downloads" src="https://img.shields.io/github/downloads/raimohan/Piko/total?label=downloads&amp;color=3478cc"></a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/windows-home.png" width="73%" alt="Piko on Windows with the dictation button, keyboard shortcut and an example correction">
-  &nbsp;
-  <img src="docs/screenshots/android-dark.png" width="23%" alt="Piko on Android in the dark theme with a violet accent">
+  <strong>Open-source voice typing for Android, Windows and macOS</strong><br>
+  Speak in English, Hindi or Hinglish. Correct yourself halfway through a sentence.<br>
+  Piko puts your final wording at the cursor.
+</p>
+
+<p align="center">
+  <a href="#getting-started">Get started</a> &nbsp;·&nbsp;
+  <a href="#piko-keyboard">Keyboard</a> &nbsp;·&nbsp;
+  <a href="docs/screenshots/README.md">Screenshots</a> &nbsp;·&nbsp;
+  <a href="docs/privacy.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="#build-from-source">Build</a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/raimohan/Piko/releases/download/android-v1.3.1/Piko-Android.apk"><img src="docs/brand/android.svg" width="31%" alt="Download Android 1.3.1 for Android 10 or later"></a>
+  <a href="https://github.com/raimohan/Piko/releases/download/android-v1.3.1/Piko-Windows-x64.msi"><img src="docs/brand/windows.svg" width="31%" alt="Download Windows 1.2.1 for Windows 10 or 11, x64"></a>
+  <a href="https://github.com/raimohan/Piko/releases/download/android-v1.3.1/Piko-macOS-Universal.zip"><img src="docs/brand/macos.svg" width="31%" alt="Download macOS 1.2.1 for macOS 13.3 or later"></a>
+</p>
+
+<p align="center">
+  <sub><a href="https://github.com/raimohan/Piko/releases/tag/android-v1.3.1">Release notes</a> &nbsp;·&nbsp; Test builds &nbsp;·&nbsp; Android <b>1.3.1</b> &nbsp;·&nbsp; Windows and Mac <b>1.2.1</b> &nbsp;·&nbsp; <a href="https://github.com/raimohan/Piko/releases/download/android-v1.3.1/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="Installers/README.txt">Signing notes</a></sub>
 </p>
 
 ## Change your mind mid-sentence
 
-> “I’ll come tomorrow. Wait, I can come today instead.”
+In **Smart** mode, Piko reads the whole dictation before it edits. It can retract a plan, correct a number and keep the details you still meant.
 
-In **Natural** mode, Piko can turn that into **“I’ll come today.”** The editor reads the whole recording before deciding what changed. “Maybe today” is still a possibility. You can compare the original transcript with the edit before copying it.
+| You say | Piko can write |
+| --- | --- |
+| “I’ll come tomorrow. I’m busy today. Wait, I can come today instead.” | I’ll come today. |
+| “Main kal aaunga… nahi, ruko, aaj aaunga.” | Main aaj aaunga. |
+| “Riya will come Friday. Book four seats, sorry, five. Maybe Dev will join.” | Riya will come Friday. Book five seats. Maybe Dev will join. |
 
-## Start typing by voice
-
-Get the file for your device from [GitHub Releases](https://github.com/raimohan/Piko/releases). Open Piko, enter a personal [Groq API key](https://console.groq.com/keys) and allow microphone access. Piko has no sign-in. Dictation requires internet access and uses your Groq quota.
-
-| Device | Install | Dictate in another app |
-| --- | --- | --- |
-| [Android 10 or later](android/README.md) | `Piko-Android.apk` | Enable **Floating mic**, choose an insertion mode and tap the mic. Tap ✓ to finish. |
-| [Windows 10 or 11, x64](windows/README.md) | `Piko-Windows-x64.msi` | Place the cursor in a text field. Press **Ctrl + Alt + Space** to start and again to finish. |
-
-Try your first recording inside Piko to review the text. Recordings stop after three minutes. Piko leaves sending the message to you.
-
-## Teach Piko a name
-
-In **Dictionary**, save **Shriya** as the preferred spelling. If the transcript says “Shreeya”, Piko can suggest your spelling to the editor. If two entries sound alike, the matcher withholds the suggestion. For a recurring mistake, add an explicit alias such as **“ray tube” → RaiTube**.
-
-The editor also uses sentence context for unfamiliar names and technical terms. It can still guess wrong, especially with short names. Check names, numbers and dates before sending.
+These examples show the intended edits. Check names, dates and amounts before sending.
 
 <p align="center">
-  <img src="docs/screenshots/android-home.png" width="29%" alt="Android home screen in light mode">
-  &nbsp;
-  <img src="docs/screenshots/android-dictionary.png" width="29%" alt="Preferred spellings and spoken aliases">
-  &nbsp;
-  <img src="docs/screenshots/android-themes.png" width="29%" alt="Dark theme, Jade accent and black recording bar">
+  <a href="docs/screenshots/windows-result.png"><img src="docs/screenshots/windows-result.png" width="73%" alt="Compare a polished message with the original transcript on Windows"></a>
+  <a href="docs/screenshots/android-home.png"><img src="docs/screenshots/android-home.png" width="23%" alt="Piko on Android with separate options for the floating mic and keyboard"></a>
 </p>
 
-## Choose how it writes
+## Getting started
 
-- **Language** — Auto, English, Hindi in Devanagari or Hinglish in Latin letters.
-- **Style** — Natural, Casual, Formal, List or Verbatim. Verbatim keeps false starts and skips pronunciation guesses. Saved spellings and script conversion can still apply.
-- **Appearance** — Follow the system or choose Light or Dark. Pick one of eight accents. The floating recording bar stays black.
-- **History** — Keep up to 80 dictations on the device, or turn off saving. The phone and PC have separate dictionaries and histories.
+Install a [test build](https://github.com/raimohan/Piko/releases/tag/android-v1.3.1). Voice typing needs a [Groq API key](https://console.groq.com/keys), an internet connection and microphone access. Add the key in Piko’s settings. There is no Piko account. **Ordinary keyboard typing works offline without an API key.**
 
-## How it works
+| Platform | Dictate in another app |
+| --- | --- |
+| [Android 10+](android/README.md) | Enable **Piko Keyboard** and tap its mic, or turn on **Floating mic** and keep your usual keyboard. Tap ✓ to finish. |
+| [Windows 10 / 11 · x64](windows/README.md) | Click a text box. Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd> to start and again to finish. |
+| [macOS 13.3+ · Intel and Apple silicon](macos/README.md) | Grant Piko Accessibility access. Focus a text box and press <kbd>Control</kbd> + <kbd>Option</kbd> + <kbd>Space</kbd> to start or stop. |
 
-Groq runs Whisper Large v3 Turbo for transcription and GPT-OSS 20B for editing. Audio and spelling hints go directly to Groq. When editing is needed, the transcript and dictionary go there too. If editing fails, Piko returns the transcript for review. See [data and permissions](docs/privacy.md).
+The Windows MSI is unsigned. The Mac app has an ad hoc signature and lacks Apple notarization. Your computer may block these test builds. See the [installation notes](Installers/README.txt).
 
-The apps check [raimohan/Piko](https://github.com/raimohan/Piko/releases) for a newer stable release on startup and every five minutes while active. Android checks with the app open. Windows also checks in the tray. Open **Settings → Check for updates** to check now. The banner opens the release page so you can review and install the update yourself.
+## Piko Keyboard
 
-## Build and contribute
+Open **Piko → Piko Keyboard → Enable Piko Keyboard**. Turn Piko on in Android settings, return to the app and tap **Choose Piko Keyboard**. You can use the keyboard mic without granting overlay or Accessibility access.
 
-| Project | Main code | Build and test |
+<p align="center">
+  <a href="docs/screenshots/android-voice-keyboard.png"><img src="docs/screenshots/android-voice-keyboard.png" width="48%" alt="Piko Keyboard recording a voice message"></a>
+  <a href="docs/screenshots/android-hindi.png"><img src="docs/screenshots/android-hindi.png" width="48%" alt="The Hindi keyboard with Devanagari vowel signs"></a>
+</p>
+
+- **Switch languages.** Tap the globe for English or Hindi. Slide on the spacebar to move the cursor, or hold it to switch keyboards.
+- **Personalise the keys.** Choose AMOLED, Light, System or the app theme. Adjust height, accents, one-handed layout, the number row, sound and haptics.
+- **Paste a screenshot.** Open **Clipboard → Show recent screenshots**. With permission, up to 12 screenshots from the last 24 hours appear below your copied text. Tap to paste or hold for Copy and Share.
+- **Send a reaction.** Search emoji and 55 bundled GIFs offline, or add your own animation with **GIFs → +**.
+
+<p align="center">
+  <a href="docs/screenshots/android-clipboard.png"><img src="docs/screenshots/android-clipboard.png" width="48%" alt="Copied text and recent screenshots in Clipboard"></a>
+  <a href="docs/screenshots/android-gif-picker.png"><img src="docs/screenshots/android-gif-picker.png" width="48%" alt="Piko’s searchable offline GIF picker"></a>
+</p>
+
+[Keyboard guide](android/README.md) · [All screenshots](docs/screenshots/README.md) · [Photo access and privacy](docs/privacy.md#android-keyboard)
+
+## Make it sound like you
+
+Switch between **Smart**, **Casual**, **Formal**, **List** and **Verbatim**. Choose Auto, English, Hindi in Devanagari or Hinglish in Latin script. Save a preferred spelling such as **Shriya** to help with similar pronunciations. For a recurring mistake, map an exact spoken alias like “ray tube” to **RaiTube** in Dictionary.
+
+<p align="center">
+  <a href="macos/docs/Themes.png"><img src="macos/docs/Themes.png" width="73%" alt="Mac theme settings in dark mode"></a>
+  <a href="docs/screenshots/android-dictionary.png"><img src="docs/screenshots/android-dictionary.png" width="23%" alt="Preferred spellings on Android"></a>
+</p>
+
+<details>
+<summary><strong>Why did a dictation open in Piko?</strong></summary>
+
+Starting inside Piko opens the review screen. For another app, put the cursor in the destination and start from the keyboard mic, floating mic or desktop shortcut. Keep that field focused until processing finishes.
+
+On desktop, certain editors can prevent direct insertion. Check **Insert at cursor** and, on Mac, Accessibility permission. If Piko cannot confirm the destination, copy the result from review. The desktop builds here still have this limitation.
+
+</details>
+
+<details>
+<summary><strong>What does Piko send to Groq?</strong></summary>
+
+Groq’s Whisper Large v3 Turbo receives audio and spelling hints. Smart editing sends the transcript, style instructions and dictionary hints to GPT-OSS 120B. Piko can request one revision or use GPT-OSS 20B as a fallback. Existing text from the destination, keyboard taps and screenshots stay out of these requests.
+
+Each device can keep up to 80 dictations locally. You can disable saving or clear History. See [data and permissions](docs/privacy.md).
+
+</details>
+
+## Build from source
+
+| Project | Implementation | Guide |
 | --- | --- | --- |
-| Android | [Java and Android views](android/app/src/main/java/in/piko/voice) | [Gradle and JDK 17](android/README.md#build-and-test) |
-| Windows | [C# host](windows/src) and [WebView2 interface](windows/UI) | [.NET and WiX](windows/README.md#build-and-test) |
+| [Android](android/) | Java, native views, input method and floating mic | [Gradle and JDK 17](android/README.md#build-and-test) |
+| [Windows](windows/) | C#, WinForms, WebView2 and WiX | [App and installer](windows/README.md#build-and-test) |
+| [macOS](macos/) | Objective-C, AppKit and WebKit | [Universal app](macos/README.md#build-on-a-mac) |
+| [Website](website/) | HTML, CSS and JavaScript | [Local preview](website/README.md) |
 
-See [Contributing](CONTRIBUTING.md) for the checks to run and [Publishing a release](docs/releases.md) for signing and versioning.
+Run `python3 tools/check_project.py` to verify the repository and `python3 tools/build_site.py` to assemble the standalone website. The [contribution guide](CONTRIBUTING.md) covers tests. See [releases](docs/releases.md) before publishing an update.
 
-Piko is [MIT licensed](LICENSE). [Third-party notices](NOTICE.md) cover bundled components. This is an independent project by [@raimohan](https://github.com/raimohan).
+---
+
+<p align="center">
+  An open-source alternative to Wispr Flow by <a href="https://github.com/raimohan"><strong>@raimohan</strong></a>.<br>
+  <sub><a href="LICENSE">MIT license</a> &nbsp;·&nbsp; <a href="NOTICE.md">Third-party notices</a> &nbsp;·&nbsp; <a href="https://github.com/raimohan/Piko/issues">Report an issue</a></sub>
+</p>

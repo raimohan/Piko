@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="92B10656-5708-4047-B296-45190CDD8956" Name="Piko" Language="1033" Version="1.2.0" Manufacturer="raimohan" UpgradeCode="DABE6D3B-59E1-5A9B-BEC2-D2273934D792">
+  <Product Id="E407094B-AA50-46BF-BB36-57C5320D5586" Name="Piko" Language="1033" Version="1.2.1" Manufacturer="raimohan" UpgradeCode="DABE6D3B-59E1-5A9B-BEC2-D2273934D792">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Description="Piko voice typing for Windows" Manufacturer="raimohan"/>
     <MajorUpgrade DowngradeErrorMessage="A newer Piko version is already installed."/>
     <Media Id="1" Cabinet="Piko.cab" EmbedCab="yes"/>

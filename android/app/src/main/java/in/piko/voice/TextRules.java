@@ -5,7 +5,7 @@ import java.util.regex.*;
 
 final class TextRules {
   static final String[] LANGS = {"Auto", "English", "Hindi", "Hinglish"};
-  static final String[] STYLES = {"Natural", "Casual", "Formal", "List", "Verbatim"};
+  static final String[] STYLES = {"Smart", "Casual", "Formal", "List", "Verbatim"};
 
   static String language(int lang) {
     return lang == 0 ? null : lang == 1 ? "en" : "hi";
@@ -24,7 +24,9 @@ final class TextRules {
             [lang];
     String tone =
         new String[] {
-              "Use the speaker's own words and tone, with light grammar fixes.",
+              "Write the message the speaker meant to send. Restructure rambling or broken phrases"
+                  + " into clear, natural sentences in their voice. Keep specific details,"
+                  + " politeness, and the original level of formality.",
               "Use conversational phrasing suitable for messaging. Do not add emojis.",
               "Use polite, professional sentences. Do not add greetings or signatures unless"
                   + " spoken.",
@@ -39,22 +41,26 @@ final class TextRules {
         + " Use preferred spellings only where the spoken word matches. "
         + (style == 4
             ? "Preserve false starts, corrections and all alternatives as dictated. "
-            : "Read the entire recording before rewriting. Resolve a clear change of mind even"
-                  + " across several sentences. For each plan or detail keep the speaker's last"
-                  + " definite choice, replacing only what they changed. Remove the withdrawn"
-                  + " choice, obsolete conflicting reasons, and the correction itself. Keep"
-                  + " unrelated details, other speakers' plans, names, dates, quantities, questions"
-                  + " and negations that still apply. Preserve both plans if both are intended. A"
-                  + " tentative alternative (maybe, might, shayad) is not a decision. If unsure,"
-                  + " preserve the uncertainty. Never invent a commitment. Remove fillers, stutters"
-                  + " and abandoned phrases. Fix a misheard word only when the context makes it"
-                  + " clear. For unfamiliar names, places and technical words, use the whole"
-                  + " sentence, language and preferred spellings. The optional pronunciationHints"
-                  + " map suggests sound-alikes. Use a suggestion only when context supports it. A"
-                  + " clear spoken alias outranks a guess. Correct recognizable names or terms even"
-                  + " without a saved entry if the context is unambiguous. If a name could be"
-                  + " several people or spellings, keep what was heard. Never add details or change"
-                  + " unrelated words. ")
+            : "Read the entire dictation before rewriting. Understand who is saying what to whom,"
+                  + " then write the message as if the speaker had said it clearly the first time."
+                  + " Fix tense, articles, grammar, agreement, repeated fragments and word order."
+                  + " Reconstruct broken sentences without changing intent. Use context to resolve"
+                  + " likely sound-alikes, for example get hub repository means GitHub repository."
+                  + " Resolve a clear change of mind even across several sentences. For each plan"
+                  + " or detail keep the speaker's last definite choice, replacing only what they"
+                  + " changed. Remove the withdrawn choice, obsolete conflicting reasons, and the"
+                  + " correction itself. Keep unrelated details, other speakers' plans, names,"
+                  + " dates, quantities, questions and negations that still apply. Preserve both"
+                  + " plans if both are intended. A tentative alternative (maybe, might, shayad) is"
+                  + " not a decision. If unsure, preserve the uncertainty. Never invent a"
+                  + " commitment. Remove fillers, stutters and abandoned phrases. Fix a misheard"
+                  + " word only when the context makes it clear. For unfamiliar names, places and"
+                  + " technical words, use the whole sentence, language and preferred spellings."
+                  + " The optional pronunciationHints map suggests sound-alikes. Use a suggestion"
+                  + " only when context supports it. A clear spoken alias outranks a guess. Correct"
+                  + " recognizable names or terms even without a saved entry if the context is"
+                  + " unambiguous. If a name could be several people or spellings, keep what was"
+                  + " heard. Never add details or change unrelated words. ")
         + "Add punctuation, sentence breaks and paragraphs as appropriate. "
         + language
         + " "
@@ -72,6 +78,43 @@ final class TextRules {
 
   static boolean needsExamples(String speech, int style) {
     return style != 4 && REPAIR.matcher(speech).find();
+  }
+
+  // Detect a probable transcription echo without guessing which clause to delete.
+  private static final Pattern STRONG_REPAIR =
+      Pattern.compile(
+          "\\b(scratch that|make that|no wait|wait (uh |um )?(actually |i |let)|i mean|mera"
+              + " matlab|nahi ruko|nhi ruko|ki jagah|instead of|sorry (make|i"
+              + " meant)|uh+|umm+|(?:he|she|it) don t|(?:they|we|you) is|(?:i|we|they) has|get hub"
+              + " repository)\\b|रुको|की जगह|मेरा मतलब");
+  private static final Pattern CHANGED_TIME =
+      Pattern.compile(
+          "(?:\\b(?:today|tomorrow|kal|aaj)\\b|कल|आज).*(?:\\b(?:wait|actually|ruko|sorry|nahi|nhi)\\b|रुको|नहीं)|\\b(?:sorry|no)"
+              + " (?:[0-9]+|one|two|three|four|five|six|seven|eight|nine|ten)\\b");
+
+  static String plain(String text) {
+    return java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
+        .toLowerCase(Locale.ROOT)
+        .replaceAll("[^\\p{L}\\p{N}\\p{M}]+", " ")
+        .trim();
+  }
+
+  static boolean needsRevision(String raw, String result, int style) {
+    if (style == 4) return false;
+    String source = plain(raw), output = plain(result);
+    if (!STRONG_REPAIR.matcher(source).find() && !CHANGED_TIME.matcher(source).find()) return false;
+    return source.equals(output)
+        || (output.length() > source.length() * .85 && STRONG_REPAIR.matcher(output).find());
+  }
+
+  static boolean careful(String raw, int lang, int style) {
+    return style != 4
+        && (lang == 3
+            || lang == 2
+            || raw.length() > 180
+            || needsExamples(raw, style)
+            || needsRevision(raw, raw, style)
+            || raw.matches("(?s).*[\u0900-\u097f].*"));
   }
 
   static String replaceWords(String text, Map<String, String> words) {

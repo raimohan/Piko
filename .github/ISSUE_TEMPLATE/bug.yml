@@ -1,0 +1,38 @@
+name: Report a bug
+description: Tell us what happened in the keyboard, microphone or desktop app.
+body:
+  - type: markdown
+    attributes:
+      value: Use sample text. Remove API keys, dictations and clipboard content from any screenshots. See SECURITY.md for private reports.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android keyboard
+        - Android floating microphone
+        - Windows
+        - macOS
+        - Website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Piko version, OS version and device
+      placeholder: Android 1.3.1, Android 15, gesture navigation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Include the language, input mode and destination app if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+    validations:
+      required: true

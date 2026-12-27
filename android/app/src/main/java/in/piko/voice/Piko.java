@@ -14,7 +14,7 @@ public class Piko extends Application {
   Vault vault;
   UpdateWatcher updates;
   Typeface font;
-  Session session;
+  Session session, keysVoice;
   boolean visible;
 
   boolean auto() {
@@ -44,6 +44,7 @@ public class Piko extends Application {
     if (cached != null)
       for (File file : cached) if (file.getName().startsWith("take-")) file.delete();
     session = new Session(this);
+    keysVoice = new Session(this);
     updates = new UpdateWatcher(this);
   }
 

@@ -259,7 +259,7 @@ public class FloatService extends Service implements Session.Observer {
   }
 
   void startTake() {
-    if (session.busy()) {
+    if (session.busy() || app.keysVoice.busy()) {
       toast("A dictation is already active.");
       return;
     }
@@ -289,6 +289,7 @@ public class FloatService extends Service implements Session.Observer {
       if (session.result == null) return;
       boolean ok =
           automatic
+              && session.notice.isEmpty()
               && TypingService.instance != null
               && TypingService.instance.insert(target, session.result.text);
       if (!ok) {

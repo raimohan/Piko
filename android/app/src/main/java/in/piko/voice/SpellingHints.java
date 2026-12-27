@@ -42,9 +42,39 @@ final class SpellingHints {
     aliases.put(k, existing == null || existing.equals(written) ? written : "");
   }
 
+  // One extra, missing or substituted internal sound in a long name is only a hint.
+  private static boolean near(String a, String b) {
+    int n = a.length(), m = b.length();
+    if (Math.min(n, m) < 6
+        || Math.abs(n - m) > 1
+        || a.charAt(0) != b.charAt(0)
+        || a.charAt(n - 1) != b.charAt(m - 1)) return false;
+    int i = 0, k = 0, edits = 0;
+    while (i < n && k < m) {
+      if (a.charAt(i) == b.charAt(k)) {
+        i++;
+        k++;
+        continue;
+      }
+      if (++edits > 1) return false;
+      if (n >= m) i++;
+      if (m >= n) k++;
+    }
+    return edits + (n - i) + (m - k) == 1;
+  }
+
   private boolean consider(String source) {
     if (source.length() > 80 || exact.contains(source.toLowerCase(Locale.ROOT))) return false;
-    String target = aliases.get(key(source));
+    String sound = key(source);
+    String target = aliases.get(sound);
+    if (target == null && !source.contains(" ") && sound.length() >= 6) {
+      for (Map.Entry<String, String> option : aliases.entrySet()) {
+        if (!near(sound, option.getKey())) continue;
+        if (option.getValue().isEmpty() || (target != null && !target.equals(option.getValue())))
+          return false;
+        target = option.getValue();
+      }
+    }
     if (target == null || target.isEmpty()) return false;
     hints.put(source, target);
     return true;

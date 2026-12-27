@@ -104,12 +104,15 @@ public final class NetworkCheck {
     ok(sent.size() == 1);
     sent.get(0).verify();
     org.json.JSONArray ms = new JSONObject(sent.get(0).data()).getJSONArray("messages");
-    ok(ms.length() == 6);
+    ok(ms.length() == 8);
     ok(ms.getJSONObject(2).getString("role").equals("assistant"));
     ok(ms.getJSONObject(2).getString("content").contains("Thursday"));
     ok(!ms.getJSONObject(2).getString("content").contains("Friday"));
     ok(ms.getJSONObject(4).getString("content").contains("Maybe"));
-    ok(new JSONObject(ms.getJSONObject(5).getString("content")).getString("speech").equals(audio));
+    ok(
+        new JSONObject(ms.getJSONObject(ms.length() - 1).getString("content"))
+            .getString("speech")
+            .equals(audio));
     ok(editing.format(audio, 1, 4, Collections.emptyMap()).equals(audio));
     ok(sent.size() == 1);
     editing.format("कल, रुको आज", 3, 3, Collections.emptyMap());
@@ -187,11 +190,8 @@ public final class NetworkCheck {
               return req;
             });
     ok(api.format("call shreeya", 1, 0, d).equals("Call Shriya."));
-    String prompt =
-        new JSONObject(calls.get(0).data())
-            .getJSONArray("messages")
-            .getJSONObject(1)
-            .getString("content");
+    var submitted = new JSONObject(calls.get(0).data()).getJSONArray("messages");
+    String prompt = submitted.getJSONObject(submitted.length() - 1).getString("content");
     ok(
         new JSONObject(prompt)
             .getJSONObject("pronunciationHints")
@@ -202,7 +202,68 @@ public final class NetworkCheck {
     ok(SpellingHints.find("Shreeya", d).isEmpty());
   }
 
+  private static void smartMode() throws Exception {
+    Map<String, String> names = new LinkedHashMap<>();
+    names.put("Anirudh", "Anirudh");
+    ok("Anirudh".equals(SpellingHints.find("Call Aniradh", names).get("Aniradh")));
+    ok(TextRules.replaceWords("Call Aniradh", names).equals("Call Aniradh"));
+    names.put("Aniridh", "Aniridh");
+    ok(SpellingHints.find("Call Aniradh", names).isEmpty());
+    ok(!TextRules.needsRevision("Shayad main aaj aa sakun.", "Shayad main aaj aa sakun.", 0));
+    String[][] cases = {
+      {"I'll come tomorrow. Wait, I can come today instead.", "I’ll come today."},
+      {"Main kal aaunga. Nahi ruko, main aaj aaunga.", "Main aaj aaunga."},
+      {"मैं कल आऊँगी। रुको, आज आऊँगी।", "मैं आज आऊँगी।"},
+      {"Meet at four, sorry five.", "Meet at five."},
+      {
+        "He don't know how to push to the get hub repository.",
+        "He doesn’t know how to push to the GitHub repository."
+      }
+    };
+    for (String[] pair : cases) {
+      List<Mock> sent = new ArrayList<>();
+      Groq editor =
+          new Groq(
+              "unit-fixture",
+              url -> {
+                String text = sent.isEmpty() ? pair[0] : pair[1];
+                Mock r =
+                    new Mock(
+                        url,
+                        200,
+                        "{\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"content\":"
+                            + JSONObject.quote(text)
+                            + "}}]}");
+                sent.add(r);
+                return r;
+              });
+      ok(editor.format(pair[0], 0, 0, names).equals(pair[1]));
+      ok(sent.size() == 2);
+      ok(new JSONObject(sent.get(1).data()).getString("reasoning_effort").equals("medium"));
+      ok(!TextRules.needsRevision(pair[0], pair[0], 4));
+    }
+    List<Mock> sent = new ArrayList<>();
+    Groq backup =
+        new Groq(
+            "unit-fixture",
+            url -> {
+              Mock r =
+                  new Mock(
+                      url,
+                      sent.isEmpty() ? 403 : 200,
+                      "{\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"content\":\"Hello.\"}}]}");
+              sent.add(r);
+              return r;
+            });
+    ok(backup.format("Hello", 1, 0, names).equals("Hello."));
+    ok(
+        sent.size() == 2
+            && new JSONObject(sent.get(1).data()).getString("model").equals("openai/gpt-oss-20b"));
+    ok(new JSONObject(sent.get(0).data()).getString("reasoning_effort").equals("low"));
+  }
+
   public static void main(String[] args) throws Exception {
+    smartMode();
     releasesAndNames();
     revisions();
     Map<String, String> dict = new LinkedHashMap<>();
@@ -256,10 +317,15 @@ public final class NetworkCheck {
       chat.verify();
       ok(chat.getURL().getPath().equals("/openai/v1/chat/completions"));
       JSONObject payload = new JSONObject(chat.data());
-      ok(payload.getString("model").equals("openai/gpt-oss-20b"));
+      ok(payload.getString("model").equals("openai/gpt-oss-120b"));
       ok(!payload.getBoolean("include_reasoning"));
-      ok(payload.getString("reasoning_effort").equals("low"));
-      ok(payload.getJSONArray("messages").getJSONObject(1).getString("content").contains(raw));
+      ok(payload.getString("reasoning_effort").equals("medium"));
+      ok(
+          payload
+              .getJSONArray("messages")
+              .getJSONObject(payload.getJSONArray("messages").length() - 1)
+              .getString("content")
+              .contains(raw));
       ok(api.format("hi", 0, 4, dict).equals("hi") && requests.size() == 2);
       api.listen(audio, 0, dict);
       ok(!requests.get(2).data().contains("name=\"language\""));

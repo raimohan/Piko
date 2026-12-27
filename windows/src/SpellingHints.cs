@@ -19,6 +19,22 @@ namespace Piko
               .Replace("ी", "ि").Replace("ू", "ु").Replace("ष", "श");
             return Double.Replace(sound, "$1");
         }
+        // One internal sound may be missing, added or misheard in a longer name.
+        static bool Near(string a, string b)
+        {
+            int n = a.Length, m = b.Length;
+            if (Math.Min(n,m) < 6 || Math.Abs(n-m) > 1 || a[0]!=b[0] || a[n-1]!=b[m-1]) return false;
+            int i=0, k=0, edits=0;
+            while (i<n && k<m)
+            {
+                if (a[i]==b[k]) { i++; k++; continue; }
+                if (++edits>1) return false;
+                if (n>=m) i++;
+                if (m>=n) k++;
+            }
+            return edits+(n-i)+(m-k)==1;
+        }
+
         internal static Dictionary<string, string> Find(string raw, IEnumerable<Word> dictionary)
         {
             var exact = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -43,8 +59,17 @@ namespace Piko
             {
                 if (source.Length > 80 || exact.Contains(source))
                     return false;
-                if (!index.TryGetValue(Key(source), out string target) || target.Length == 0)
-                    return false;
+                string sound = Key(source);
+                if (!index.TryGetValue(sound, out string target) && !source.Contains(" ") && sound.Length >= 6)
+                {
+                    foreach (var candidate in index)
+                    {
+                        if (!Near(sound, candidate.Key)) continue;
+                        if (candidate.Value.Length == 0 || (target!=null && candidate.Value!=target)) return false;
+                        target = candidate.Value;
+                    }
+                }
+                if (string.IsNullOrEmpty(target)) return false;
                 hints[source] = target;
                 return true;
             }

@@ -8,7 +8,7 @@
     <Authors>raimohan</Authors>
     <RepositoryUrl>https://github.com/raimohan/Piko</RepositoryUrl>
     <Description>Piko voice typing for Windows</Description>
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
     <LangVersion>latest</LangVersion>
     <ApplicationIcon>Assets\Piko.ico</ApplicationIcon>
     <ApplicationManifest>Assets\app.manifest</ApplicationManifest>

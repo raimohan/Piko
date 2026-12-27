@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Piko · Repository cover</title>
+<style>
+  @font-face { font-family: Jakarta; src: url("../../website/assets/jakarta.ttf"); font-weight: 200 800; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Jakarta, sans-serif; color: #101932; }
+  main { position: relative; width: 1280px; height: 414px; overflow: hidden; border-radius: 33px;
+    background: linear-gradient(105deg, #f8fbffb0, #e9edff40 66%, #eaeaff10), url("../../website/assets/sky.webp") center 59% / cover; }
+  h1, p { position: absolute; left: 99px; margin: 0; }
+  h1 { font-weight: 800; font-size: 144px; letter-spacing: -.060em; line-height: 1.17; top: 69px; }
+  h1 b, strong { color: #334af2; }
+  p { top: 242px; font-size: 43px; font-weight: 670; letter-spacing: -.043em; }
+  strong { font-weight: 750; }
+  .bird { position: absolute; top: 4px; left: 828px; width: 307px; filter: drop-shadow(4px 15px 21px #374cce28); }
+  .path { position: absolute; inset: 0; }
+  .bar { position: absolute; left: 795px; top: 291px; width: 344px; height: 74px; display: flex;
+    justify-content: space-between; align-items: center; padding: 0 8px 0 23px; background: black;
+    color: white; border-radius: 99px; box-shadow: 0 10px 25px #162d6e38,0 2px 4px #2430751a; }
+  .clock { font: 650 23px Jakarta; font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+  .wave { display: flex; align-items: center; gap: 4px; }
+  .wave i { background: #acbaff; width: 4px; border-radius: 8px; }
+</style>
+<main>
+  <h1>Piko<b>.</b></h1>
+  <p>You speak. <strong>Piko types.</strong></p>
+  <svg class="path" width="1280" height="414" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="trail"><stop stop-color="#5476ff" stop-opacity="0"/><stop offset=".8" stop-color="#3a58f8" stop-opacity=".8"/></linearGradient>
+      <path id="spark" d="M0 -15Q2 -2 14 0Q2 2 0 15Q-2 2 -14 0Q-2 -2 0 -15Z"/>
+    </defs>
+    <path d="M408 155C494 104 637 94 693 163C734 214 647 227 644 172C641 109 707 93 771 167S844 222 897 220" stroke="url(#trail)" stroke-linecap="round" stroke-width="3.5" stroke-dasharray="7 12"/>
+    <path d="M1082 68l14 -22m4 39l31 -11m-27 33l23 7" stroke="#334af2" stroke-width="9" stroke-linecap="round"/>
+    <use href="#spark" fill="white" transform="translate(539 192) scale(.92)"/>
+    <use href="#spark" fill="#ffb634" transform="translate(779 87) scale(1.28)"/>
+    <use href="#spark" fill="white" transform="translate(818 114) scale(.68)"/>
+    <use href="#spark" fill="#ffb634" transform="translate(1149 211) scale(.85)"/>
+    <use href="#spark" fill="white" transform="translate(1178 175)"/>
+  </svg>
+  <img class="bird" src="../../website/assets/piko-flight.webp" alt="Piko, the blue songbird">
+  <div class="bar" aria-label="Recording a dictation">
+    <svg width="25" height="25"><path d="M3 3l19 19M3 22L22 3" stroke="white" stroke-width="3.6" stroke-linecap="round"/></svg>
+    <span class="wave"></span><span class="clock">0:04</span>
+    <svg width="58" height="58"><circle cx="29" cy="29" r="29" fill="white"/><path d="M17 29l8 8 16 -17" stroke="#0e1322" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+  </div>
+</main>
+<script>
+  for (const h of [7,11,19,14,27,41,32,17,12,23,16,8,18,28,21,11,6]) {
+    const bar = document.createElement("i");
+    bar.style.height = h + "px";
+    document.querySelector(".wave").appendChild(bar);
+  }
+</script>
+</html>

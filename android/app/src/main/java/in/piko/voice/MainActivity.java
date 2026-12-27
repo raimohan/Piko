@@ -19,14 +19,16 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class MainActivity extends Activity implements Session.Observer {
-  static final int THEMES = 4;
+  static final int THEMES = 4, KEYBOARD = 5, KEY_MIC = 37, PICK_GIF = 38;
+  int keyboardParent;
+  boolean currentKeyboard;
   Ui u;
   Piko app;
   Session engine;
   Sheets sheets;
   FrameLayout root, stage, controls;
   LinearLayout nav, updateSlot, checkSlot;
-  boolean active, forFloat, setupOnReturn;
+  boolean active, forFloat, setupOnReturn, showSavedGifs, showScreenshotSetup;
   int page, top = 30, bottom = 16;
   Art.Singer bird;
   Art.Wave wave;
@@ -50,6 +52,11 @@ public class MainActivity extends Activity implements Session.Observer {
       page = saved.getInt("page", 0);
       setupOnReturn = saved.getBoolean("setup");
       forFloat = saved.getBoolean("forFloat");
+    }
+    if (saved == null && KeyboardSettings.OPEN.equals(getIntent().getAction())) {
+      page = KEYBOARD;
+      showScreenshotSetup = getIntent().getBooleanExtra(Screenshots.SETUP, false);
+      showSavedGifs = getIntent().getBooleanExtra("savedGifs", false);
     }
     Window win = getWindow();
     if (Build.VERSION.SDK_INT >= 30) win.setDecorFitsSystemWindows(false);
@@ -110,7 +117,50 @@ public class MainActivity extends Activity implements Session.Observer {
     back();
   }
 
+  @Override
+  protected void onNewIntent(Intent intent) {
+    super.onNewIntent(intent);
+    if (KeyboardSettings.OPEN.equals(intent.getAction()) && !engine.busy()) {
+      showScreenshotSetup = intent.getBooleanExtra(Screenshots.SETUP, false);
+      showSavedGifs = intent.getBooleanExtra("savedGifs", false);
+      sheets.dismiss();
+      showPage(KEYBOARD, true);
+    }
+  }
+
+  @Override
+  public void onWindowFocusChanged(boolean focus) {
+    super.onWindowFocusChanged(focus);
+    if (focus
+        && active
+        && page == KEYBOARD
+        && sheets.dialog == null
+        && KeyboardSettings.chosen(this) != currentKeyboard) showPage(page, false);
+  }
+
+  @Override
+  protected void onActivityResult(int request, int code, Intent data) {
+    super.onActivityResult(request, code, data);
+    if (request == PICK_GIF && code == RESULT_OK && data != null && data.getData() != null) {
+      android.net.Uri uri = data.getData();
+      ReactionProvider.worker.execute(
+          () -> {
+            String message = ReactionProvider.save(this, uri);
+            runOnUiThread(
+                () -> {
+                  if (isFinishing() || isDestroyed()) return;
+                  notice(message);
+                  if (page == KEYBOARD) showPage(page, false);
+                });
+          });
+    }
+  }
+
   void back() {
+    if (page == KEYBOARD) {
+      showPage(keyboardParent, true);
+      return;
+    }
     if (engine.busy() && !engine.overlay) {
       sheets.discard();
       return;
@@ -222,7 +272,9 @@ public class MainActivity extends Activity implements Session.Observer {
     if (engine.busy() && !engine.overlay && index != 0) return;
     // Retain the ScrollView when applying a theme. Its offset and fling stay intact on short
     // screens.
-    boolean retain = index == THEMES && page == THEMES && stage.getChildCount() > 0;
+    if (index == KEYBOARD && page != KEYBOARD) keyboardParent = page == 3 ? 3 : 0;
+    boolean retain =
+        (index == THEMES || index == KEYBOARD) && page == index && stage.getChildCount() > 0;
     int direction = index >= page ? 1 : -1;
     page = index;
     if (bird != null) bird.pause();
@@ -255,7 +307,25 @@ public class MainActivity extends Activity implements Session.Observer {
       if (index == 1) history(body);
       else if (index == 2) dictionary(body);
       else if (index == THEMES) Appearance.show(this, body);
-      else settings(body);
+      else if (index == KEYBOARD) {
+        currentKeyboard = KeyboardSettings.chosen(this);
+        KeyboardSettings.Page settings = new KeyboardSettings.Page(this, body);
+        if (showScreenshotSetup) {
+          showScreenshotSetup = false;
+          handler.post(
+              () -> {
+                if (active && page == KEYBOARD && !isFinishing() && sheets.dialog == null)
+                  Screenshots.manage(this);
+              });
+        } else if (showSavedGifs) {
+          showSavedGifs = false;
+          handler.post(
+              () -> {
+                if (active && page == KEYBOARD && !isFinishing() && sheets.dialog == null)
+                  settings.manageGifs();
+              });
+        }
+      } else settings(body);
     }
     navigation();
     if (animate) {
@@ -366,6 +436,14 @@ public class MainActivity extends Activity implements Session.Observer {
           if (!engine.busy()) sheets.floating();
         });
     u.add(content, floatRow);
+    u.gap(content, 9);
+    u.add(
+        content,
+        u.choice(
+            R.drawable.ic_keyboard,
+            "Piko Keyboard",
+            KeyboardSettings.status(this),
+            () -> showPage(KEYBOARD, true)));
     refreshSwitch();
     u.gap(content, 21);
     ArrayList<Piko.Entry> items = app.entries();
@@ -567,7 +645,7 @@ public class MainActivity extends Activity implements Session.Observer {
   }
 
   void talk() {
-    if (engine.busy()) {
+    if (engine.busy() || app.keysVoice.busy()) {
       notice("Finish the current recording first.");
       return;
     }
@@ -617,6 +695,18 @@ public class MainActivity extends Activity implements Session.Observer {
   @Override
   public void onRequestPermissionsResult(int code, String[] permissions, int[] grants) {
     super.onRequestPermissionsResult(code, permissions, grants);
+    if (code == Screenshots.REQUEST) {
+      Screenshots.permissionResult(this);
+      return;
+    }
+    if (code == KEY_MIC) {
+      if (!micAllowed()) sheets.permissions();
+      else {
+        notice("Keyboard mic ready");
+        if (page == KEYBOARD) showPage(page, false);
+      }
+      return;
+    }
     if (code == MIC) {
       if (micAllowed())
         handler.postDelayed(
@@ -866,6 +956,14 @@ public class MainActivity extends Activity implements Session.Observer {
     u.add(bar, u.title("Settings", 28));
     u.add(body, bar);
     u.gap(body, 22);
+    u.add(
+        body,
+        u.choice(
+            R.drawable.ic_keyboard,
+            "Piko Keyboard",
+            KeyboardSettings.status(this),
+            () -> showPage(KEYBOARD, true)));
+    u.gap(body, 8);
     u.add(
         body,
         u.choice(

@@ -1,0 +1,6 @@
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="in.piko.voice.KeyboardSettings"
+    android:supportsSwitchingToNextInputMethod="true">
+    <subtype android:label="@string/keyboard_languages" android:imeSubtypeLocale="en_IN"
+        android:languageTag="en-IN" android:imeSubtypeMode="keyboard" android:isAsciiCapable="true"/>
+</input-method>

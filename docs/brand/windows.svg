@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="84" viewBox="0 0 300 84" role="img" aria-label="Download for Windows">
+  <rect x=".75" y=".75" width="298.5" height="82.5" rx="19" fill="#eef2ff" stroke="#d9e2ff" stroke-width="1.5"/>
+  <g fill="none" stroke="#3c50e7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(21,23) scale(1.54)"><path stroke="none" fill="#3c50e7" d="M1 3.8 10.1 2.5v8.7H1zm10.5-1.5L23 .7v10.5H11.5zM1 12.6h9.1v8.8L1 20.1zm10.5 0H23v10.6l-11.5-1.6z"/></g>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+    <text x="76" y="38" font-size="23" font-weight="700" fill="#141e42" letter-spacing="-.7">Windows</text>
+    <text x="76" y="59" font-size="15" font-weight="500" fill="#42517a">10 / 11  ·  x64 MSI</text>
+  </g>
+  <path d="M263 29v19m-8-8 8 8 8-8m-19 11v2a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3v-2" fill="none" stroke="#374de4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
