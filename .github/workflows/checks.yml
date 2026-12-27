@@ -35,7 +35,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Use the Android SDK on the hosted runner
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Verify bundled APK
         run: |
